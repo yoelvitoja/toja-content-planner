@@ -14,7 +14,7 @@
   },
   "homepage": "https://yoelvitoja.github.io/toja-content-planner/",
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.12"
   },
   "scripts": {
     "dev": "vite",

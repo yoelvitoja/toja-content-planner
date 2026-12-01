@@ -30,7 +30,7 @@ Planificador de contenidos **gratuito, de código abierto y 100 % local** para c
 
 ## Instalación rápida
 
-Requisitos: Node.js ≥ 20.19 y npm.
+Requisitos: Node.js ≥ 22.12 y npm.
 
 ```bash
 git clone https://github.com/yoelvitoja/toja-content-planner.git

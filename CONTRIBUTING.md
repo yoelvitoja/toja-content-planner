@@ -7,7 +7,7 @@ By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Getting started
 
-Requirements: Node.js ≥ 20.19 and npm.
+Requirements: Node.js ≥ 22.12 and npm.
 
 ```bash
 git clone https://github.com/yoelvitoja/toja-content-planner.git
@@ -22,7 +22,7 @@ npm run dev        # http://localhost:5173
 npm run check      # typecheck + lint + tests + build
 ```
 
-CI runs the same commands on Node 20 and 22.
+CI runs the same commands on Node 22 and 24.
 
 ## Project layout
 

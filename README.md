@@ -30,7 +30,7 @@ A free, open-source, **local-first** content planner for creators, freelancers, 
 
 ## Quick start
 
-Requirements: Node.js ≥ 20.19 and npm.
+Requirements: Node.js ≥ 22.12 and npm.
 
 ```bash
 git clone https://github.com/yoelvitoja/toja-content-planner.git
