@@ -1,0 +1,33 @@
+name: Release
+
+# Creates a GitHub Release when a tag like v0.1.0 is pushed.
+# Notes are taken from the matching section of CHANGELOG.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Package build
+        run: tar -czf "toja-content-planner-${GITHUB_REF_NAME}-dist.tar.gz" -C dist .
+      - name: Extract release notes
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          test -s notes.md || echo "Release ${GITHUB_REF_NAME}" > notes.md
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "toja-content-planner-${GITHUB_REF_NAME}-dist.tar.gz" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
